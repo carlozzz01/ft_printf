@@ -6,12 +6,12 @@
 #    By: carmolin <carmolin@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/28 21:10:49 by carmolin          #+#    #+#              #
-#    Updated: 2026/12/01 19:16:22 by carmolin         ###   ########.fr        #
+#    Updated: 2026/12/01 19:21:05 by carmolin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = libftprintf.a
-CC = CC
+CC = cc
 CCFLAGS = -Wall -Wextra -Werror
 LIBFT = libft/libft.a
 SRC = ft_printf.c
@@ -21,7 +21,7 @@ $(NAME): $(LIBFT) $(SRC) $(OBJ)
 	$(CC) $(CCFLAGS) -c $(SRC)
 	ar rc $(NAME) $(OBJ)
 
-$(LIBFT);
+$(LIBFT):
 	$(MAKE) -C libft
 
 %.o: %.c ft_printf.h
