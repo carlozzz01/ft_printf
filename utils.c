@@ -6,29 +6,11 @@
 /*   By: carmolin <carmolin@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 23:24:33 by carmolin          #+#    #+#             */
-/*   Updated: 2026/12/04 00:52:43 by carmolin         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:46:27 by carmolin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-
-int	ft_strncmp(const char *s1, const char *s2, size_t n)
-{
-	unsigned char	*_s1;
-	unsigned char	*_s2;
-	size_t			i;
-
-	_s1 = (unsigned char *)s1;
-	_s2 = (unsigned char *)s2;
-	i = 0;
-	while ((_s1[i] || _s2[i]) && i < n)
-	{
-		if (_s1[i] != _s2[i])
-			return (_s1[i] - _s2[i]);
-		i++;
-	}
-	return (0);
-}
 
 static int	ft_check_dup_char(char *base)
 {
@@ -70,17 +52,13 @@ static int	ft_validate_base(char *base)
 	return (0);
 }
 
-int	ft_putnbr_b(uintmax_t nbr, char *base)
+int	ft_putnbr_base(uintmax_t nbr, char *base)
 {
 	int			len;
 	uintmax_t	nbr_l;
 	uintmax_t	blen;
 	char		c;
 
-	if (!ft_strncmp(base, "hex", 3))
-		base = "0123456789abcdef";
-	else if (!ft_strncmp(base, "heX", 3))
-		base = "0123456789ABCDEF";
 	blen = ft_validate_base(base);
 	if (blen <= 0)
 		return (0);
@@ -88,17 +66,17 @@ int	ft_putnbr_b(uintmax_t nbr, char *base)
 	len = 0;
 	if (nbr_l >= blen)
 	{
-		len += ft_putnbr_b(nbr_l / blen, base);
+		len += ft_putnbr_base(nbr_l / blen, base);
 	}
 	c = base[nbr_l % blen];
 	write(1, &c, 1);
 	return (len + 1);
 }
 
-int	ft_putnbr(long long nb)
+int	ft_putnbr(intmax_t nb)
 {
 	int			len;
-	long long	tmp;
+	intmax_t	tmp;
 	char		c;
 
 	tmp = nb;
