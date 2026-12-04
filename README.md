@@ -61,6 +61,14 @@ int	ft_putnbr_base(uintmax_t nbr, char *base);
 int	ft_putnbr(intmax_t nb);
 ```
 
+#### Data structure
+
+Since only the mandatory part was done, there wasn't need to develop any complex data structure or algorithm to code my own `ft_printf`.
+
+The formats are handled by a series of `ifs` & `elses` to check if a character after a % matches any of the supported formats.
+
+My `ft_printf` returns the number of characters it wrote to the console. 
+
 ## Usage of ft_printf
 
 ##### Formats
