@@ -6,7 +6,7 @@
 /*   By: carmolin <carmolin@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 22:23:08 by carmolin          #+#    #+#             */
-/*   Updated: 2026/12/01 19:49:26 by carmolin         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:44:58 by carmolin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 # include <stdarg.h>
 # include <unistd.h>
 # include <stdint.h>
-# include "libft/libft.h"
 
 int	ft_printf(const char *s, ...);
 
