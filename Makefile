@@ -6,7 +6,7 @@
 #    By: carmolin <carmolin@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/28 21:10:49 by carmolin          #+#    #+#              #
-#    Updated: 2026/12/01 19:21:05 by carmolin         ###   ########.fr        #
+#    Updated: 2026/12/03 23:27:48 by carmolin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,8 @@ NAME = libftprintf.a
 CC = cc
 CCFLAGS = -Wall -Wextra -Werror
 LIBFT = libft/libft.a
-SRC = ft_printf.c
+SRC = ft_printf.c\
+		utils.c
 OBJ = $(SRC:.c=.o)
 
 $(NAME): $(LIBFT) $(SRC) $(OBJ)
